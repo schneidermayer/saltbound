@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Saltbound · The Eighth Bell</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="glass"></div>
+    <div id="hud" hidden>
+      <div id="quest">
+        <img id="questThumb" src="/art/quests/hearth.webp" alt="" />
+        <div class="quest-copy">
+          <small id="district"></small>
+          <h2 id="chapter"></h2>
+          <p id="objective"></p>
+        </div>
+      </div>
+      <div id="compass">
+        <div class="compass-bar">
+          <div id="needle">➤</div>
+          <span id="compassCard" class="compass-card">N</span>
+        </div>
+        <small id="range"></small>
+      </div>
+      <div id="shortcuts">
+        <span id="partnerPill" hidden></span>
+        <button data-do="coop" title="2-Player LAN Co-op"><span id="btnCoop">Co-op</span></button><button data-do="journal"><kbd>J</kbd> <span id="btnGuide">Guide</span></button><button data-do="map"><kbd>M</kbd> <span id="btnMap">Map</span></button
+        ><button data-do="pack"><kbd>I</kbd> <span id="btnGear">Gear</span></button><button data-do="pause" aria-label="Pause"><kbd>Esc</kbd></button>
+      </div>
+      <div id="foe" hidden>
+        <div class="foe-head">
+          <img id="foePic" src="/art/portraits/ruprecht.webp" alt="" />
+          <label id="foeName"></label>
+        </div>
+        <div class="bar"><i id="life"></i></div>
+      </div>
+      <div id="floats"></div>
+      <div id="enemyBars"></div>
+      <div id="reticle" hidden><span class="ret-diamond"></span><small id="retStatus"></small></div>
+      <div id="partnerTag" hidden><span class="pt-arrow">◆</span><span id="ptLabel"></span></div>
+      <div id="pingTag" hidden><span class="pt-arrow">✦</span><span id="pingLabel"></span></div>
+      <div id="harmonicBanner" hidden></div>
+      <div id="combo" hidden></div>
+      <div id="speedlines"></div>
+      <div id="subtitle" hidden></div>
+      <div id="prompt"></div>
+      <div id="vitals">
+        <div class="medal" title="Mara · Silver Assayer">
+          <svg class="xp-ring" viewBox="0 0 80 80"><circle class="xp-bg" cx="40" cy="40" r="37"/><circle id="xpArc" cx="40" cy="40" r="37"/></svg>
+          <span id="rankBadge">1</span>
+        </div>
+        <section>
+          <div class="bar"><i id="hp"></i></div>
+          <div class="bar"><i id="mp"></i></div>
+          <div class="surge-wrap" title="Eighth Chord · Press Z when full">
+            <div class="surge-bar"><i id="surge"></i></div>
+            <button id="surgeBtn" data-do="ancient"><kbd>Z</kbd> <span id="btnChord">Chord</span></button>
+          </div>
+          <div id="supply"></div>
+          <div id="buffs"></div>
+        </section>
+      </div>
+      <div id="hints"></div>
+      <div id="spells"></div>
+    </div>
+    <div id="menu"></div>
+    <div id="splash">
+      <video id="splashVideo" src="/art/title_loop.mp4" poster="/art/valley.webp" autoplay loop muted playsinline></video>
+      <div class="splash-scrim"></div>
+      <canvas id="embers"></canvas>
+      <div class="mast">
+        <div class="sign">
+          <svg width="66" height="70" viewBox="0 0 64 72" fill="none" stroke="currentColor">
+            <path d="M32 1 62 35 32 70 2 35Z M32 9 54 35 32 61 10 35Z" />
+            <path fill="currentColor" d="M32 8 35 30 55 35 35 39 32 62 29 39 9 35 29 30Z" />
+            <circle cx="32" cy="35" r="13" />
+            <circle cx="32" cy="35" r="3" fill="#141d23" />
+          </svg>
+        </div>
+        <h1>Saltbound</h1>
+        <div class="subtitle">The Eighth Bell</div>
+        <div id="start"><small>Calling the valley…</small></div>
+      </div>
+      <div class="credits">Tyrol &nbsp; ◆ &nbsp; A tale of the Inn Valley</div>
+    </div>
+    <div id="toast" hidden></div>
+    <div id="fps" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

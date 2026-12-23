@@ -1,0 +1,37 @@
+{
+  "name": "saltbound",
+  "version": "1.0.0",
+  "description": "An offline 3D fantasy RPG set in Tyrol's Inn Valley — dragon flight, Salt Arts, asymmetric 2-player LAN/Browser Co-op, and a native Apple Silicon macOS app.",
+  "author": "Hannes Schneidermayer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/schneidermayer/saltbound.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js src/valley/world.test.js",
+    "mac": "npm run build && bash macos/build.sh",
+    "playtest": "node tests/play.mjs",
+    "benchmark": "node tests/benchmark.mjs",
+    "benchmark:mac": "Saltbound.app/Contents/MacOS/Saltbound --benchmark",
+    "smoke": "Saltbound.app/Contents/MacOS/Saltbound --smoke",
+    "errands": "node tests/errands.mjs",
+    "lan": "node scripts/lan-server.mjs",
+    "coop": "npm run build && node scripts/lan-server.mjs --open",
+    "share": "npm run mac && ditto -c -k --sequesterRsrc --keepParent Saltbound.app Saltbound-macOS.zip && ls -lh Saltbound-macOS.zip"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}
