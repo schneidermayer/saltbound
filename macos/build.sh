@@ -24,7 +24,9 @@ cp docs/Map.md "$base/Resources/Credits/"
 for dependency in three @fontsource-variable/manrope @fontsource-variable/cormorant-garamond; do
   cp "node_modules/$dependency/LICENSE" "$base/Resources/Credits/$(basename "$dependency").txt"
 done
-codesign --force --sign - "$tmp/Saltbound.app"
+# Developer ID when the keychain has one, ad-hoc otherwise.
+identity="$(security find-identity -v -p codesigning | sed -n '/Developer ID Application/{s/.*"\(.*\)"/\1/p;q;}')"
+codesign --force --options runtime --timestamp --sign "${identity:--}" "$tmp/Saltbound.app"
 codesign --verify --strict "$tmp/Saltbound.app"
 if [[ -d Saltbound.app ]]; then mv Saltbound.app "$tmp/previous.app"; fi
 mv "$tmp/Saltbound.app" .

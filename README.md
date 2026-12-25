@@ -81,7 +81,7 @@ Open the printed local URL in Chrome, Safari, Firefox, or Edge.
 
 ### Native macOS app (Apple Silicon, macOS 14+)
 
-Download **`Saltbound-macOS.zip`** from [Releases](https://github.com/schneidermayer/saltbound/releases), or build from source:
+Download [**`Saltbound-macOS.zip`**](https://github.com/schneidermayer/saltbound/releases/latest/download/Saltbound-macOS.zip) (signed and notarized), or build from source:
 
 ```sh
 npm ci

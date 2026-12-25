@@ -13,7 +13,6 @@ Open backlog for human and AI contributors. See [AGENTS.md](AGENTS.md) for workf
 ## Release & Sharing Readiness
 
 - [ ] **LAN join PIN / host approval** (`macos/Saltbound.swift`, `scripts/lan-server.mjs`, `src/coop.js`): Add an optional 4-digit join code or host accept prompt for incoming LAN WebSocket guests.
-- [ ] **Developer ID signing & notarization** (`macos/build.sh`): Support optional Developer ID signing and `notarytool` notarization so `Saltbound-macOS.zip` opens without Gatekeeper prompts on other Macs.
 
 ## Architecture & GPU Performance
 
